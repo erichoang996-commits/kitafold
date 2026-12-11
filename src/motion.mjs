@@ -174,7 +174,7 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
     }
   }, {rootMargin:'0px 0px -24px'});
   if (!preference.matches) {
-    for (const node of document.querySelectorAll('main .section > h2,main .section-head,main .service-tile,main .plan,main .workflow li,main .faq,main fieldset,main .banner > div')) {
+    for (const node of document.querySelectorAll('main .section > h2,main .section-head,main .service-tile,main .plan,main .workflow li,main .faq,main fieldset,main .banner > div,main .project-card,main .order-steps li,main .policy-body section')) {
       if (node.getBoundingClientRect().top < innerHeight) continue;
       let earlier = node.previousElementSibling;
       let order = 0;

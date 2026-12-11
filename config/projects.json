@@ -1,0 +1,17 @@
+[
+  {
+    "id": "kitafold",
+    "title": {"en": "KitaFold Studio", "zh": "KitaFold 工作室"},
+    "description": {
+      "en": "Our own studio website pairs a scroll-driven particle experience with a six-language service catalogue and an interactive estimator.",
+      "zh": "KitaFold 自有官网，把滚动粒子体验、六语言服务目录和互动报价器整合到同一站点。"
+    },
+    "category": "website",
+    "year": 2026,
+    "cover": "kitafold.webp",
+    "coverAlt": {"en": "KitaFold homepage with a dark green particle visual", "zh": "KitaFold 首页与深绿色粒子视觉"},
+    "url": "/en/",
+    "stack": ["Multilingual website", "Scroll animation", "Quote calculator"],
+    "published": true
+  }
+]

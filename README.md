@@ -40,3 +40,11 @@
 | CNAME | www | erichoang996-commits.github.io |
 
 3. 在 GitHub **Actions → Deploy KitaFold to GitHub Pages → Run workflow** 选择 `main`。确认部署成功、Pages 的 DNS 检查通过，然后启用 **Enforce HTTPS**。
+
+## 添加自己的作品
+
+1. 在 GitHub 的 `src/projects/` 上传项目封面，支持 WebP、AVIF、PNG 和 JPEG。建议使用小写英文文件名，例如 `coffee-site.webp`。
+2. 编辑 `config/projects.json`，复制一个项目并修改唯一 `id`、`title`、`description`、`category`、`cover` 和 `coverAlt`。可以补充年份 `year`、标签 `stack` 和作品链接 `url`（外部链接使用 HTTPS）。分类可选 `website`、`commerce`、`branding`、`software`、`seo`。
+3. 标题、描述和封面替代文字支持单个字符串，或以 `en` 为默认值的语言对象。用 `published: false` 暂存未公开项目。推送到 `main` 后，修改作品目录或配置会自动触发 Pages。只上传拥有公开展示许可的材料。
+
+站点页脚链接到独立的服务条款、隐私、Cookie、退款与取消、交付与售后页面。中英文文案在 `src/policies.mjs`，其余语言暂以英文显示。正式接单前，请核对实际经营主体、联系方式、退款约定和适用的消费者要求。

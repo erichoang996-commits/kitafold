@@ -196,3 +196,19 @@ if (consent) {
     if (contact.email) enquiry?.addEventListener('submit',()=>track('click_email'));
   }
 }
+
+for (const gallery of document.querySelectorAll('.portfolio-ui')) {
+  const toolbar = gallery.querySelector('.project-filters');
+  const buttons = [...toolbar.querySelectorAll('[data-project-filter]')];
+  if (buttons.length < 3) continue;
+  toolbar.hidden = false;
+  toolbar.addEventListener('click',event=>{
+    const selected = event.target.closest('[data-project-filter]');
+    if (!selected) return;
+    const category = selected.dataset.projectFilter;
+    for (const button of buttons) button.setAttribute('aria-pressed',String(button === selected));
+    for (const card of gallery.querySelectorAll('[data-project-category]')) {
+      card.hidden = category !== 'all' && card.dataset.projectCategory !== category;
+    }
+  });
+}

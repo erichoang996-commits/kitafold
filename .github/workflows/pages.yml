@@ -2,6 +2,11 @@ name: Deploy KitaFold to GitHub Pages
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'config/projects.json'
+      - 'src/projects/**'
 
 permissions:
   contents: read
