@@ -1,0 +1,810 @@
+{
+  "packages": [
+    {
+      "id": "p1",
+      "name": "Landing Page",
+      "pages": 1,
+      "revisions": 1,
+      "features": [
+        "Up to 4 content sections",
+        "Product or service introduction",
+        "Professional CTA",
+        "WhatsApp contact button",
+        "Responsive design"
+      ],
+      "exclusions": "",
+      "included": [
+        "whatsapp-button"
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "Personal Brand Website",
+      "pages": 1,
+      "revisions": 2,
+      "features": [
+        "Personal introduction",
+        "Professional profile",
+        "Service overview",
+        "Social media links",
+        "Contact information"
+      ],
+      "exclusions": "",
+      "included": [
+        "social-media-integration"
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Portfolio Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Home",
+        "Portfolio",
+        "Contact",
+        "Up to 12 portfolio images",
+        "Project gallery",
+        "Contact form"
+      ],
+      "exclusions": "",
+      "included": [
+        "contact-form"
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Business Website",
+      "pages": 5,
+      "revisions": 2,
+      "features": [
+        "Home",
+        "About Us",
+        "Services",
+        "Projects",
+        "Contact Us",
+        "Basic SEO metadata",
+        "Contact form",
+        "WhatsApp integration"
+      ],
+      "exclusions": "",
+      "included": [
+        "contact-form",
+        "whatsapp-button"
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "Corporate Website",
+      "pages": 10,
+      "revisions": 3,
+      "features": [
+        "Corporate profile",
+        "Company information",
+        "Services presentation",
+        "Project showcase",
+        "Contact form",
+        "Basic SEO metadata",
+        "Up to 10 standard content pages"
+      ],
+      "exclusions": "",
+      "included": [
+        "contact-form"
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "Product Catalogue Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Up to 20 products",
+        "Product catalogue",
+        "Product images",
+        "Product descriptions",
+        "Product pricing",
+        "WhatsApp enquiries"
+      ],
+      "exclusions": "Excludes online checkout.",
+      "included": [
+        "whatsapp-button"
+      ],
+      "products": 20
+    },
+    {
+      "id": "p7",
+      "name": "E-Commerce Website",
+      "pages": 5,
+      "revisions": 2,
+      "features": [
+        "Up to 20 products",
+        "Product catalogue",
+        "Product detail template",
+        "Shopping cart",
+        "Online checkout",
+        "One supported payment gateway integration",
+        "Existing supported e-commerce platform"
+      ],
+      "exclusions": "Excludes platform subscriptions, transaction fees, paid plugins and payment gateway approval fees.",
+      "included": [
+        "shopping-cart",
+        "payment-gateway"
+      ],
+      "products": 20
+    },
+    {
+      "id": "p8",
+      "name": "Restaurant & QR Menu",
+      "pages": 1,
+      "revisions": 1,
+      "features": [
+        "Up to 30 menu items",
+        "Menu categories",
+        "Digital menu",
+        "QR code",
+        "Contact and location information"
+      ],
+      "exclusions": "Excludes custom online ordering systems.",
+      "included": [
+        "qr-code"
+      ]
+    },
+    {
+      "id": "p9",
+      "name": "Booking Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Business introduction",
+        "Service listings",
+        "Contact information",
+        "Existing booking calendar integration",
+        "Appointment enquiry"
+      ],
+      "exclusions": "Excludes third-party booking subscription fees.",
+      "included": [
+        "booking-calendar",
+        "booking-link"
+      ]
+    },
+    {
+      "id": "p10",
+      "name": "Real Estate Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Up to 10 property listings",
+        "Property images",
+        "Property information",
+        "Property enquiry form",
+        "WhatsApp integration"
+      ],
+      "exclusions": "",
+      "included": [
+        "contact-form",
+        "whatsapp-button"
+      ]
+    },
+    {
+      "id": "p11",
+      "name": "Blog Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Existing supported CMS",
+        "Blog management",
+        "Article listing",
+        "Article detail template",
+        "Initial upload of 3 articles"
+      ],
+      "exclusions": "",
+      "included": [
+        "cms-integration"
+      ]
+    },
+    {
+      "id": "p12",
+      "name": "Event Website",
+      "pages": 1,
+      "revisions": 1,
+      "features": [
+        "Event information",
+        "Schedule",
+        "Location map",
+        "Basic registration form"
+      ],
+      "exclusions": "",
+      "included": [
+        "google-maps-integration",
+        "contact-form"
+      ]
+    },
+    {
+      "id": "p13",
+      "name": "Course Website",
+      "pages": 3,
+      "revisions": 2,
+      "features": [
+        "Course introduction",
+        "Curriculum",
+        "Instructor profile",
+        "Registration form"
+      ],
+      "exclusions": "Excludes full learning management systems.",
+      "included": [
+        "contact-form"
+      ]
+    },
+    {
+      "id": "p14",
+      "name": "Hotel Website",
+      "pages": 5,
+      "revisions": 2,
+      "features": [
+        "Hotel introduction",
+        "Room showcase",
+        "Facilities",
+        "Gallery",
+        "Booking enquiry"
+      ],
+      "exclusions": "Excludes custom hotel management systems."
+    },
+    {
+      "id": "p15",
+      "name": "Travel Agency Website",
+      "pages": 5,
+      "revisions": 2,
+      "features": [
+        "Travel agency introduction",
+        "Tour packages",
+        "Destination information",
+        "Gallery",
+        "Booking enquiry"
+      ],
+      "exclusions": "Excludes real-time flight and hotel booking engines."
+    }
+  ],
+  "addons": [
+    {
+      "id": "additional-standard-page",
+      "name": "Additional Standard Page",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "page"
+    },
+    {
+      "id": "advanced-design-page",
+      "name": "Advanced Design Page",
+      "group": "Website & Content",
+      "kind": "starting",
+      "unit": "page"
+    },
+    {
+      "id": "additional-language",
+      "name": "Additional Language",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "page/language"
+    },
+    {
+      "id": "ai-assisted-translation",
+      "name": "AI-Assisted Translation",
+      "group": "Website & Content",
+      "kind": "starting",
+      "unit": "page/language"
+    },
+    {
+      "id": "professional-translation",
+      "name": "Professional Translation",
+      "group": "Website & Content",
+      "kind": "custom",
+      "unit": ""
+    },
+    {
+      "id": "website-copywriting",
+      "name": "Website Copywriting",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "page"
+    },
+    {
+      "id": "seo-copywriting",
+      "name": "SEO Copywriting",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "page"
+    },
+    {
+      "id": "ai-image-generation",
+      "name": "AI Image Generation",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "image"
+    },
+    {
+      "id": "ai-image-package",
+      "name": "AI Image Package",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "5 images"
+    },
+    {
+      "id": "basic-logo-design",
+      "name": "Basic Logo Design",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "brand-identity-design",
+      "name": "Brand Identity Design",
+      "group": "Website & Content",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "banner-design",
+      "name": "Banner Design",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "design"
+    },
+    {
+      "id": "social-media-poster",
+      "name": "Social Media Poster",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "design"
+    },
+    {
+      "id": "favicon-design",
+      "name": "Favicon Design",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-revision",
+      "name": "Additional Revision",
+      "group": "Website & Content",
+      "kind": "fixed",
+      "unit": "round"
+    },
+    {
+      "id": "rush-delivery",
+      "name": "Rush Delivery",
+      "group": "Website & Content",
+      "kind": "custom",
+      "unit": ""
+    },
+    {
+      "id": "whatsapp-button",
+      "name": "WhatsApp Button",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "social-media-integration",
+      "name": "Social Media Integration",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "google-maps-integration",
+      "name": "Google Maps Integration",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "qr-code",
+      "name": "QR Code",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "contact-form",
+      "name": "Contact Form",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "advanced-contact-form",
+      "name": "Advanced Contact Form",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "google-analytics-4",
+      "name": "Google Analytics 4",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "google-search-console",
+      "name": "Google Search Console",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "facebook-pixel",
+      "name": "Facebook Pixel",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "tiktok-pixel",
+      "name": "TikTok Pixel",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "newsletter-integration",
+      "name": "Newsletter Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "live-chat-integration",
+      "name": "Live Chat Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "ai-chatbot-integration",
+      "name": "AI Chatbot Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "booking-link",
+      "name": "Booking Link",
+      "group": "Website Features",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "booking-calendar",
+      "name": "Booking Calendar",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "payment-gateway",
+      "name": "Payment Gateway",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "shopping-cart",
+      "name": "Shopping Cart",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "cms-integration",
+      "name": "CMS Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "member-login-system",
+      "name": "Member Login System",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "admin-dashboard",
+      "name": "Admin Dashboard",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "database-integration",
+      "name": "Database Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "api-integration",
+      "name": "API Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "crm-integration",
+      "name": "CRM Integration",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "business-automation",
+      "name": "Business Automation",
+      "group": "Website Features",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "additional-5-products",
+      "name": "Additional 5 Products",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-20-products",
+      "name": "Additional 20 Products",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-50-products",
+      "name": "Additional 50 Products",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-100-products",
+      "name": "Additional 100 Products",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-article",
+      "name": "Additional Article",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "additional-property-listing",
+      "name": "Additional Property Listing",
+      "group": "Content Upload",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "domain-setup",
+      "name": "Domain Setup",
+      "group": "Technical Services",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "hosting-setup",
+      "name": "Hosting Setup",
+      "group": "Technical Services",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "business-email-setup",
+      "name": "Business Email Setup",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "website-migration",
+      "name": "Website Migration",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "website-speed-optimization",
+      "name": "Website Speed Optimization",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "website-security-setup",
+      "name": "Website Security Setup",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "website-backup-setup",
+      "name": "Website Backup Setup",
+      "group": "Technical Services",
+      "kind": "fixed",
+      "unit": ""
+    },
+    {
+      "id": "website-bug-fix",
+      "name": "Website Bug Fix",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    },
+    {
+      "id": "website-redesign",
+      "name": "Website Redesign",
+      "group": "Technical Services",
+      "kind": "starting",
+      "unit": ""
+    }
+  ],
+  "services": [
+    {
+      "id": "seo-setup",
+      "name": "SEO Setup",
+      "group": "SEO",
+      "kind": "one-time",
+      "description": "Up to 3 pages, keyword research, metadata and sitemap review"
+    },
+    {
+      "id": "seo-starter",
+      "name": "SEO Starter",
+      "group": "SEO",
+      "kind": "monthly",
+      "description": "Up to 2 pages and 5 target keywords"
+    },
+    {
+      "id": "seo-growth",
+      "name": "SEO Growth",
+      "group": "SEO",
+      "kind": "monthly",
+      "description": "Up to 5 pages, 15 keywords and 2 short articles"
+    },
+    {
+      "id": "seo-professional",
+      "name": "SEO Professional",
+      "group": "SEO",
+      "kind": "monthly",
+      "description": "Up to 10 pages, 30 keywords and 4 short articles"
+    },
+    {
+      "id": "basic-maintenance",
+      "name": "Basic Maintenance",
+      "group": "Maintenance",
+      "kind": "monthly",
+      "description": "2 minor updates per month"
+    },
+    {
+      "id": "standard-maintenance",
+      "name": "Standard Maintenance",
+      "group": "Maintenance",
+      "kind": "monthly",
+      "description": "5 minor updates, status and backup checks"
+    },
+    {
+      "id": "premium-maintenance",
+      "name": "Premium Maintenance",
+      "group": "Maintenance",
+      "kind": "monthly",
+      "description": "10 minor updates, security and performance checks, monthly report"
+    },
+    {
+      "id": "appointment-booking-system",
+      "name": "Appointment Booking System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "customer-management-system",
+      "name": "Customer Management System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "invoice-quotation-system",
+      "name": "Invoice & Quotation System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "crm-system",
+      "name": "CRM System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "inventory-management-system",
+      "name": "Inventory Management System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "employee-management-system",
+      "name": "Employee Management System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "pos-system",
+      "name": "POS System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "restaurant-ordering-system",
+      "name": "Restaurant Ordering System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "membership-system",
+      "name": "Membership System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "ai-automation-system",
+      "name": "AI Automation System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "custom-business-dashboard",
+      "name": "Custom Business Dashboard",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "custom-saas-platform",
+      "name": "Custom SaaS Platform",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "online-marketplace",
+      "name": "Online Marketplace",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "learning-management-system",
+      "name": "Learning Management System",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    },
+    {
+      "id": "custom-web-application",
+      "name": "Custom Web Application",
+      "group": "SaaS & Automation",
+      "kind": "starting",
+      "description": "Limited-scope MVP, subject to technical assessment"
+    }
+  ]
+}
