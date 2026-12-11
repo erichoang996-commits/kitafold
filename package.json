@@ -9,6 +9,6 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test",
-    "lint": "node --check src/app.mjs && node --check src/model.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs"
+    "lint": "node --check src/app.mjs && node --check src/motion.mjs && node --check src/model.mjs && node --check scripts/build.mjs && node --check scripts/serve.mjs"
   }
 }

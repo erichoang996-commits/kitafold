@@ -34,3 +34,44 @@
 @media(max-width:950px){.nav-cta{display:none}}
 @media(max-width:670px){.nav nav a{gap:4px}.nav nav .ui-icon{width:12px;height:12px}}
 @media(max-width:395px){.nav nav .ui-icon{display:none}}
+
+.motion-story{position:relative;background:#081912}
+.motion-story .hero{position:sticky;top:0;background:radial-gradient(ellipse at 72% 45%,#173428,#081912 67%);color:#f9fff4}
+.motion-story .hero-inner{min-height:min(710px,83svh)}
+.motion-story .hero figure{background:#0b1c16;border-radius:6px;border:1px solid #a4ecb92b;aspect-ratio:1.16;min-height:0}
+.motion-figure::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 48% 56%,transparent 46%,#0b1a15b0 100%)}
+.motion-figure canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.motion-figure img{transition:opacity .65s ease}
+.motion-figure canvas[data-motion-ready]+img{opacity:0}
+.motion-figure figcaption{z-index:2}
+.motion-intro,.motion-band{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 55%,#1b3b2e,#0c2419 60%);color:#f9fff4}
+.motion-intro .page-intro,.motion-intro .pricing-hero-grid,.motion-band>:not(canvas){position:relative;z-index:1}
+.motion-intro canvas,.motion-band canvas{position:absolute;top:0;right:0;width:56%;height:100%;pointer-events:none;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 31%)}
+.motion-intro .eyebrow{color:var(--lime)}
+.motion-intro .page-intro p:not(.eyebrow){color:#d6e5d7}
+.motion-intro .page-intro{padding-bottom:50px}
+.motion-intro+section{scroll-margin-top:20px}
+.motion-band canvas{opacity:.43}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .motion-story .hero-copy{animation:hero-in .85s cubic-bezier(.21,.72,.34,1) both}
+    @keyframes hero-in{from{opacity:.25;translate:0 15px}}
+  }
+  @media (min-width:671px) and (min-height:650px){.motion-story{min-height:calc(min(710px,83svh) + 80svh)}}
+  main :is(.section>h2,.section-head,.service-tile,.plan,.workflow li,.faq,fieldset,.banner>div){transition:opacity .65s ease var(--enter-delay,0ms),translate .75s cubic-bezier(.2,.65,.28,1) var(--enter-delay,0ms),background-color .2s,border-color .2s}
+  main [data-enter]:not(:focus-within){opacity:0;translate:0 20px}
+  main [data-enter]:focus-within{transition:none}
+}
+@media(max-width:670px){
+  .motion-story .hero{position:relative}
+  .motion-story .hero-inner{min-height:0}
+  .motion-story .hero figure{aspect-ratio:1.4}
+  .motion-intro canvas,.motion-band canvas{width:80%;opacity:.3}
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-story .hero{position:relative}
+  .motion-figure img{transition:none}
+}
+@media print{[data-motion-canvas]{display:none}}
+@media print{main [data-enter]{opacity:1!important;translate:none!important}.motion-story{min-height:0!important}.motion-story .hero{position:relative}}
+.motion-story .hero figure{background:radial-gradient(ellipse at 52% 46%,#12322a,#081712 70%)}
