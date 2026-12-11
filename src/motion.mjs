@@ -108,6 +108,9 @@ function paint(scene, progress) {
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
   const canvases = [...document.querySelectorAll('[data-motion-canvas]')];
   const scenes = new Map();
+  const journeys = [...document.querySelectorAll('.journey-grid')].map(grid=>({
+    grid, steps:[...grid.querySelectorAll('[data-journey-step]')]
+  }));
   const compact = matchMedia('(max-width: 670px)');
   const points = makePoints(compact.matches ? 61 : 92, compact.matches ? 32 : 58);
   let frame = 0;
@@ -115,6 +118,15 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
 
   function render() {
     frame = 0;
+    if (!preference.matches) {
+      for (const {grid,steps} of journeys) {
+        const rect = grid.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > innerHeight) continue;
+        const target = innerHeight * .57;
+        const current = steps.findLast(step=>step.getBoundingClientRect().top < target) ?? steps[0];
+        if (grid.dataset.journeyActive !== current.dataset.journeyStep) grid.dataset.journeyActive = current.dataset.journeyStep;
+      }
+    }
     for (const scene of scenes.values()) {
       if (!scene.visible || !scene.width || !scene.height) continue;
       const rect = scene.track.getBoundingClientRect();
