@@ -12,3 +12,25 @@
 @media(max-width:670px){body:has(#quotation) footer{padding-bottom:90px}.quote-summary{position:fixed;inset:auto 0 0;z-index:4;border-radius:7px 7px 0 0;box-shadow:0 -8px 24px #0c24192b;padding:14px 18px max(14px,env(safe-area-inset-bottom));}.quote-summary:not([open]){overflow:visible}}
 @media print{.quote-summary{position:static;box-shadow:none}}
 #quote-glance{float:right;color:var(--lime);font-size:.95rem}.quote-summary[open] #quote-glance{display:none}
+.ui-icon{display:inline-block;flex:none;vertical-align:-.2em}
+.nav nav a,.nav-cta{display:inline-flex;align-items:center;gap:6px}
+.nav nav .ui-icon,.nav-cta .ui-icon{width:15px;height:15px}
+.language-picker{position:relative;z-index:6;color:white;font-size:.85rem}
+.language-picker summary,.language-picker a{display:flex;align-items:center;gap:8px}
+.language-picker summary{list-style:none;padding:7px 9px;border:1px solid #ffffff40;border-radius:4px;white-space:nowrap}
+.language-picker summary::-webkit-details-marker{display:none}
+.language-picker .ui-icon{width:14px;height:14px;margin-left:auto}
+.language-picker[open] summary .ui-icon{transform:rotate(180deg)}
+.flag{display:block;width:22px;height:16px;object-fit:cover;border-radius:2px;flex:none;box-shadow:0 0 0 1px #203d2930}
+.language-picker ul{position:absolute;right:0;top:calc(100% + 6px);min-width:175px;padding:5px;margin:0;list-style:none;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);box-shadow:0 8px 24px #0c24192b}
+.language-picker a{padding:8px;border-radius:3px;white-space:nowrap}
+.language-picker a:hover,.language-picker a[aria-current]{background:#eaf3df}
+.plan ul:first-of-type{list-style:none;padding-left:0}
+.plan ul:first-of-type li{display:flex;gap:7px;align-items:baseline}
+.plan li .ui-icon{width:13px;height:13px;color:#51762b;align-self:center}
+.quote-buttons button{display:inline-flex;align-items:center;gap:4px}
+.quote-buttons .ui-icon,footer label .ui-icon{width:15px;height:15px;margin-right:3px}
+.quote-summary summary .ui-icon{width:17px;height:17px;margin-right:6px}
+@media(max-width:950px){.nav-cta{display:none}}
+@media(max-width:670px){.nav nav a{gap:4px}.nav nav .ui-icon{width:12px;height:12px}}
+@media(max-width:395px){.nav nav .ui-icon{display:none}}

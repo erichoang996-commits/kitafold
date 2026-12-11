@@ -1,3 +1,4 @@
+import { icon } from './icons.mjs';
 import data from './data.mjs';
 import { conversion, quote } from './model.mjs';
 const {lang,t,formCopy} = JSON.parse(document.querySelector('#site-state').textContent);
@@ -30,7 +31,17 @@ function updateEstimate() {
     if (cents > 0) element.nextElementSibling.textContent = estimate(cents);
   }
 }
-document.querySelector('#language').addEventListener('change',event=>location.assign(event.currentTarget.value));
+const languagePicker = document.querySelector('#language-picker');
+const languageSummary = languagePicker.querySelector('summary');
+languagePicker.addEventListener('keydown',event=>{
+  if (event.key !== 'Escape' || !languagePicker.open) return;
+  event.preventDefault();
+  languagePicker.open = false;
+  languageSummary.focus();
+});
+document.addEventListener('click',event=>{
+  if (!languagePicker.contains(event.target)) languagePicker.open = false;
+});
 for (const link of document.querySelectorAll('[data-select]')) {
   link.addEventListener('click',()=>save('kf-input',{...get('kf-input',{}),package:link.dataset.select}));
 }
@@ -106,6 +117,7 @@ if (form) {
   if (contact.whatsapp) {
     const link = node('a','WhatsApp ↗');
     link.className = 'button primary';
+    link.insertAdjacentHTML('afterbegin',icon('chat'));
     link.addEventListener('click',()=>link.href = 'https://wa.me/'+contact.whatsapp+'?text='+encodeURIComponent(snapshot));
     link.href = 'https://wa.me/'+contact.whatsapp;
     document.querySelector('#quote-panel').append(link);
@@ -165,7 +177,9 @@ if (consent) {
     if (page === 'portfolio') track('view_portfolio');
     if (['services','website-design','e-commerce','seo','maintenance','saas','ai','landing-page','business-website','booking-website'].includes(page)) track('view_service',{service:page});
     if (form) track('start_quote');
-    document.querySelector('#language').addEventListener('change',event=>track('change_language',{locale:event.currentTarget.value.split('/')[1]}));
+    languagePicker.querySelectorAll('[data-language]').forEach(link=>{
+      link.addEventListener('click',()=>track('change_language',{locale:link.dataset.language}));
+    });
     currencyInput.addEventListener('change',()=>track('change_currency',{currency:currencyInput.value}));
     document.querySelector('#request-final')?.addEventListener('click',()=>track('complete_quote'));
     document.querySelector('[data-action=copy]')?.addEventListener('click',()=>track('copy_quote'));
