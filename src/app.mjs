@@ -1,7 +1,7 @@
 import { icon } from './icons.mjs';
 import data from './data.mjs';
 import { conversion, quote } from './model.mjs';
-const {lang,t,formCopy} = JSON.parse(document.querySelector('#site-state').textContent);
+const {lang,t,formCopy,page} = JSON.parse(document.querySelector('#site-state').textContent);
 const {catalog,prices,rates,version,demo,contact,countryCurrency,packageNames} = data;
 const get = (key,fallback) => {
   try {return JSON.parse(localStorage.getItem(key)) ?? fallback;} catch {return fallback;}
@@ -173,7 +173,6 @@ if (consent) {
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtm.js?id='+data.gtm;
     document.head.append(script);
-    const page = location.pathname.split('/')[2];
     if (page === 'portfolio') track('view_portfolio');
     if (['services','website-design','e-commerce','seo','maintenance','saas','ai','landing-page','business-website','booking-website'].includes(page)) track('view_service',{service:page});
     if (form) track('start_quote');

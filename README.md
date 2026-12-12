@@ -16,7 +16,7 @@
 
 ## 上线准备
 
-设置 `SITE_URL` 为正式站点域名。正式站点配置域名和已批准价格版本后，才生成可索引站点地图、canonical 与 hreflang。配置 `PUBLIC_CONTACT_EMAIL` 和 `PUBLIC_WHATSAPP`（国际号码纯数字）后重建。当前询盘流程可生成本地草稿，配置邮箱后可交由来访者的邮件客户端发送。发布前补齐真实作品、客户授权、公司资料、隐私与商业条款，审校多语言内容并确认正式报价。上线后可在 Search Console 验证域名并提交 sitemap，逐个检查主要市场的页面索引。
+设置 `SITE_URL` 为正式站点 URL，包含网站的路径前缀（如有）。正式站点配置域名和已批准价格版本后，才生成可索引站点地图、canonical 与 hreflang。配置 `PUBLIC_CONTACT_EMAIL` 和 `PUBLIC_WHATSAPP`（国际号码纯数字）后重建。当前询盘流程可生成本地草稿，配置邮箱后可交由来访者的邮件客户端发送。发布前补齐真实作品、客户授权、公司资料、隐私与商业条款，审校多语言内容并确认正式报价。上线后可在 Search Console 验证域名并提交 sitemap，逐个检查主要市场的页面索引。
 
 ## 内部成本估算
 
@@ -26,20 +26,9 @@
 
 可选环境变量 `PUBLIC_GTM_ID` 启用访客自愿开启的 Tag Manager 集成。经同意后发送的事件只包括服务页面路径、套餐/功能标识、语言、币种和报价操作。通过 GTM 配置 GA4、Meta Pixel 和 TikTok Pixel，并在发布规则前检查同意设置。询盘草稿、邮箱及 WhatsApp 点击不会记为已提交线索。可用 `PUBLIC_GOOGLE_VERIFICATION` 配置 Search Console 验证。
 
-## GitHub Pages 与 kitafold.com
+## GitHub Pages
 
-1. 在 GitHub 仓库进入 **Settings → Pages**，将 Source 设为 **GitHub Actions**，在 **Custom domain** 中保存 `kitafold.com`。
-2. 在域名 DNS 管理面板添加以下记录。如果根域已有指向其他网站的 A 或 AAAA 记录，先确认可以替换。保留邮件的 MX 和验证用的 TXT 记录。
-
-| 类型 | 名称 | 值 |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | erichoang996-commits.github.io |
-
-3. 在 GitHub **Actions → Deploy KitaFold to GitHub Pages → Run workflow** 选择 `main`。确认部署成功、Pages 的 DNS 检查通过，然后启用 **Enforce HTTPS**。
+在 GitHub 仓库的 **Settings → Pages** 将 Source 设为 **GitHub Actions**。默认网址为 [erichoang996-commits.github.io/kitafold/](https://erichoang996-commits.github.io/kitafold/)。在 **Actions → Deploy KitaFold to GitHub Pages → Run workflow** 选择 `main` 即可部署。
 
 ## 添加自己的作品
 

@@ -9,7 +9,10 @@ const read = async path => JSON.parse(await readFile(path,'utf8'));
 const demo = process.argv.includes('--demo');
 const catalog = await read('config/catalog.json');
 const approved = await read('config/prices.json');
-const origin = process.env.SITE_URL ? new URL(process.env.SITE_URL).origin : '';
+const siteAddress = process.env.SITE_URL ? new URL(process.env.SITE_URL) : null;
+const origin = siteAddress?.origin ?? '';
+const basePath = siteAddress?.pathname.replace(/\/+$/, '') ?? '';
+const sitePath = path => basePath + path;
 const address = process.env.PUBLIC_CONTACT_EMAIL ?? '';
 const email = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(address) ? address : '';
 const gtm = !demo && /^GTM-[A-Z0-9]+$/.test(process.env.PUBLIC_GTM_ID ?? '') ? process.env.PUBLIC_GTM_ID : '';
@@ -48,9 +51,10 @@ const category = [
 ];
 const arrow = '<svg class="arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>';
 const logo = '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M2 25V8l9-5v17zM12 19l9-5 9 5-9 10zM12 17V3l16 9z"/></svg><span>KitaFold<span class="dot">.</span></span>';
-const url = (lang,path='') => '/' + lang + '/' + (path ? path.includes('#') ? path.replace('#','/#') : path + '/' : '');
+const routePath = (lang,path='') => '/' + lang + '/' + (path ? path.includes('#') ? path.replace('#','/#') : path + '/' : '');
+const url = (lang,path) => sitePath(routePath(lang,path));
 const flagCodes = {en:'gb',zh:'cn',ms:'my',th:'th',vi:'vn',km:'kh'};
-const flag = language => '<img class="flag" src="/flags/'+flagCodes[language]+'.svg" alt="" width="22" height="16">';
+const flag = language => '<img class="flag" src="'+sitePath('/flags/'+flagCodes[language]+'.svg')+'" alt="" width="22" height="16">';
 const headTitle = { 'website-design':'Website Design', 'landing-page':'Landing Page Design','business-website':'Business Website Design','booking-website':'Booking Website Development','ai':'AI & Automation','saas':'SaaS Development','case-studies':'Case Studies' };
 
 await mkdir('dist',{recursive:true});
@@ -128,8 +132,8 @@ for (const [lang,t] of Object.entries(copy)) {
   }[lang] ?? [[t.website,t.serviceIntro],[t.seo,t.serviceIntro],[t.quote,actionCopy[4]]];
   const journeyLinks = [['website-design',t.website,'layout'],['seo',t.seo,'search'],['quote',t.quote,'calculator']];
   const journeyScreens = [
-    '<div class="journey-browser"><div class="mock-top"><b>KitaFold</b><span>'+t.services+'</span><span>'+t.contact+'</span></div><div class="mock-site"><div><strong>'+t.website+'</strong><span>'+t.explore+'</span></div><img src="/studio.webp" alt="" loading="lazy" width="1200" height="800"></div><div class="mock-tiles"><span>'+t.website+'</span><span>'+t.seo+'</span><span>'+t.maintenance+'</span></div></div>',
-    '<div class="journey-browser mock-search"><div class="mock-top">'+icon('search')+'<span>'+t.website+' · '+t.seo+'</span></div><div class="mock-result"><small>kitafold.com › '+t.services+'</small><strong>'+t.website+' | KitaFold</strong><p>'+t.intro+'</p></div><div class="mock-tags"><span>Title tag</span><span>Meta description</span><span>Internal links</span></div></div>',
+    '<div class="journey-browser"><div class="mock-top"><b>KitaFold</b><span>'+t.services+'</span><span>'+t.contact+'</span></div><div class="mock-site"><div><strong>'+t.website+'</strong><span>'+t.explore+'</span></div><img src="'+sitePath('/studio.webp')+'" alt="" loading="lazy" width="1200" height="800"></div><div class="mock-tiles"><span>'+t.website+'</span><span>'+t.seo+'</span><span>'+t.maintenance+'</span></div></div>',
+    '<div class="journey-browser mock-search"><div class="mock-top">'+icon('search')+'<span>'+t.website+' · '+t.seo+'</span></div><div class="mock-result"><small>'+escape(siteAddress ? siteAddress.host+basePath : 'KitaFold')+' › '+t.services+'</small><strong>'+t.website+' | KitaFold</strong><p>'+t.intro+'</p></div><div class="mock-tags"><span>Title tag</span><span>Meta description</span><span>Internal links</span></div></div>',
     '<div class="journey-browser mock-quote"><div class="mock-top">'+icon('calculator')+'<span>'+t.quote+'</span></div><div class="mock-tiles"><span>'+t.pages+'</span><span>'+t.languages+'</span><span>'+t.addons+'</span></div><div class="mock-result"><small>'+t.review+'</small><strong>'+t.pricePending+'</strong><p>'+t.localDisclaimer+'</p></div></div>'
   ];
   const journey = '<section class="wrap section journey"><h2>'+actionCopy[5]+'</h2><div class="journey-grid" data-journey-active="0"><div class="journey-stage" aria-hidden="true">'+journeyScreens.map((screen,index)=>'<div class="journey-screen" data-journey-screen="'+index+'">'+screen+'</div>').join('')+'</div><ol class="journey-steps">'+journeyCopy.map(([title,description],index)=>{
@@ -146,8 +150,8 @@ for (const [lang,t] of Object.entries(copy)) {
   const projectFilters = [...new Set(projects.map(project=>project.category))];
   const projectCards = '<div class="portfolio-ui"><div class="project-filters" hidden aria-label="'+escape(projectTitle)+'">'+['all',...projectFilters].map(category=>'<button type="button" data-project-filter="'+category+'" aria-pressed="'+(category==='all')+'">'+escape(category==='all'?filterAll:t[category])+'</button>').join('')+'</div><div class="project-grid">'+projects.map(project=>{
     const title = escape(localized(project.title,lang));
-    const cover = project.cover ? '<a class="project-media" href="/projects/'+escape(project.cover)+'" data-project-preview><img src="/projects/'+escape(project.cover)+'" alt="'+escape(localized(project.coverAlt,lang))+'" loading="lazy" width="1280" height="800"><span class="project-preview-action">'+icon('search')+interfaceCopy[1]+'</span></a>' : '';
-    const projectUrl = project.url === '/en/' ? url(lang) : project.url;
+    const cover = project.cover ? '<a class="project-media" href="'+sitePath('/projects/'+escape(project.cover))+'" data-project-preview><img src="'+sitePath('/projects/'+escape(project.cover))+'" alt="'+escape(localized(project.coverAlt,lang))+'" loading="lazy" width="1280" height="800"><span class="project-preview-action">'+icon('search')+interfaceCopy[1]+'</span></a>' : '';
+    const projectUrl = project.url === '/en/' ? url(lang) : project.url?.startsWith('/') ? sitePath(project.url) : project.url;
     return '<article class="project-card" data-project-category="'+project.category+'"><div class="project-cover">'+cover+'</div><div class="project-content"><p class="eyebrow">'+escape(t[project.category])+(project.year?' · '+project.year:'')+'</p><h3>'+title+'</h3><p>'+escape(localized(project.description,lang))+'</p>'+(project.stack?.length?'<ul class="project-tags">'+project.stack.map(tag=>'<li>'+escape(tag)+'</li>').join('')+'</ul>':'')+(projectUrl?'<a class="project-link" href="'+escape(projectUrl)+'">'+t.details+arrow+'</a>':'')+'</div></article>';
   }).join('')+'</div></div>';
   const projectPreview = '<dialog class="project-preview" id="project-preview" aria-labelledby="project-preview-title">'+
@@ -191,7 +195,7 @@ for (const [lang,t] of Object.entries(copy)) {
   const hero = '<section class="editorial-hero wrap"><div class="hero-masthead"><h1>'+editorial[0]+'<br>'+editorial[1]+'</h1>'+
     '<div class="hero-aside"><p>'+editorial[2]+'</p><div class="actions">'+link('quote',sales.estimate+' '+arrow,'class="button primary"')+
     link('services#packages',sales.seePackages+' '+arrow,'class="text-link"')+'</div></div></div>'+
-    '<div class="editorial-art" data-parallax><img src="/studio.webp" alt="" fetchpriority="high" width="1536" height="1024">'+
+    '<div class="editorial-art" data-parallax><img src="'+sitePath('/studio.webp')+'" alt="" fetchpriority="high" width="1536" height="1024">'+
     '<div class="art-actions">'+link('services',editorial[3]+' '+arrow,'class="button pill-light"')+'<span>'+t.website+' · '+t.seo+'</span></div></div></section>';
   const selectedWork = '<section class="work-band"><div class="wrap section"><div class="section-head"><h2>'+editorial[4]+'</h2>'+
     link('portfolio',actionCopy[9]+' '+arrow,'class="text-link"')+'</div>'+projectCards+'</div></section>';
@@ -216,7 +220,7 @@ for (const [lang,t] of Object.entries(copy)) {
   ];
   const insights = '<section class="wrap section" aria-label="'+t.insights+'"><div class="insight-grid">'+guides.map(([title,body,route],index)=>
     '<article class="insight-card"><div class="insight-art insight-art-'+index+'" aria-hidden="true">'+
-    (index===0?'<img src="/studio.webp" alt="" loading="lazy" width="1536" height="1024">':icon(index===1?'search':'calculator'))+'</div>'+
+    (index===0?'<img src="'+sitePath('/studio.webp')+'" alt="" loading="lazy" width="1536" height="1024">':icon(index===1?'search':'calculator'))+'</div>'+
     '<div class="insight-copy"><h2>'+escape(title)+'</h2><p>'+escape(body)+'</p>'+link(route,t.details+' '+arrow,'class="text-link"')+'</div></article>').join('')+'</div></section>';
   const packagePage = (title,ids) => intro(title,t.serviceIntro)+section(t.packages,cards(catalog.packages.filter(p=>ids.includes(p.id))))+banner;
   const pages = {
@@ -224,7 +228,7 @@ for (const [lang,t] of Object.entries(copy)) {
     services:'<section class="pricing-hero"><div class="wrap pricing-hero-grid"><div><h1>'+t.services+'</h1><p>'+t.serviceIntro+'</p><div class="actions">'+link('services#packages',t.packages+' ↓','class="button primary"')+link('quote',t.quote+' ↗','class="button ghost"')+'</div></div><div class="pricing-jump">'+[['comparison',t.comparison],['addons',t.addons],['monthly',t.monthly]].map(([id,label])=>link('services#'+id,label+' <span>↓</span>')).join('')+'</div></div></section>'+section(actionCopy[2],'<p class="section-lead">'+actionCopy[3]+'</p>'+cards(featured),'packages')+section(t.serviceTitle,serviceGrid)+section(t.all,cards(catalog.packages.filter(p=>!featured.includes(p))))+journey+section(t.comparison,comparison,'comparison')+section(t.commerce,cards([catalog.packages[6]]))+section(t.addons,addons,'addons')+section(t.seo,services('SEO'))+section(t.maintenance,services('Maintenance'),'monthly')+section(t.branding,'<p>Logo design, identity, banners and social graphics for consistent digital campaigns.</p>','branding')+section(t.software,services('SaaS & Automation'))+section('SaaS subscriptions',subscriptions)+section(t.workflow,workflow)+section(t.faq,faq)+banner,
     quote:intro(t.quote,actionCopy[3]+' '+t.localDisclaimer)+quoteForm,
     contact:intro(t.contact,actionCopy[4])+contactForm,
-    about:intro(t.about,t.intro)+'<figure class="wrap about-art" data-parallax><img src="/pavilion.webp" alt="'+imageAlt[lang]+'" width="1350" height="1013" loading="lazy"></figure>'+section(t.workflow,workflow)+banner,
+    about:intro(t.about,t.intro)+'<figure class="wrap about-art" data-parallax><img src="'+sitePath('/pavilion.webp')+'" alt="'+imageAlt[lang]+'" width="1350" height="1013" loading="lazy"></figure>'+section(t.workflow,workflow)+banner,
     'website-design':packagePage(t.website,catalog.packages.map(p=>p.id)),
     'e-commerce':packagePage(t.commerce,['p6','p7']),
     'landing-page':packagePage(headTitle['landing-page'],['p1']),
@@ -258,7 +262,7 @@ for (const [lang,t] of Object.entries(copy)) {
       '<div class="reading-progress" aria-hidden="true"></div></header>';
 
     const foot = '<footer><div class="wrap"><div class="foot-top"><a class="logo" href="'+url(lang)+'">'+logo+'</a><label>'+icon('coin')+t.currency+' <select id="currency"><option value="auto">↻ '+({en:'Automatic',zh:'自动',ms:'Automatik',th:'อัตโนมัติ',vi:'Tự động',km:'ស្វ័យប្រវត្តិ'}[lang])+'</option>'+[...new Set(['USD',...Object.values(countryCurrency)])].map(c=>'<option value="'+c+'">'+c+' · '+new Intl.DisplayNames([locale(lang)],{type:'currency'}).of(c)+'</option>').join('')+'</select></label></div><p>'+t.localDisclaimer+'</p><div class="foot-links">'+['services','portfolio','insights','faq','terms','privacy','cookies','refunds','delivery','contact'].map(r=>link(r,policyContent[r]?policyTitle(r):r==='portfolio'?projectTitle:t[paths[r]])).join('')+'</div>'+(gtm?'<button id="analytics-consent" type="button" class="consent"></button>':'')+'<small>© '+new Date().getFullYear()+' KitaFold</small></div></footer>';
-    const organization = {'@type':'Organization','@id':origin+'/#organization',name:'KitaFold',url:origin,description:t.intro};
+    const organization = {'@type':'Organization','@id':origin+sitePath('/#organization'),name:'KitaFold',url:origin+sitePath('/'),description:t.intro};
     const graph = [organization];
     if (path) graph.push({'@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:'KitaFold',item:origin+url(lang)},
@@ -268,15 +272,15 @@ for (const [lang,t] of Object.entries(copy)) {
       graph.push({'@type':'Service',name:title.replace(' | KitaFold',''),description,provider:{'@id':organization['@id']},url:origin+url(lang,path)});
     }
     const schema = indexable ? '<script type="application/ld+json">'+escapeScript({'@context':'https://schema.org','@graph':graph})+'</script>' : '';
-    const state = escapeScript({lang,t,formCopy});
-    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+'/studio.webp">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="/style.css"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+(['','portfolio','case-studies'].includes(path)&&projects.some(project=>project.cover)?projectPreview:'')+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="/app.mjs" type="module"></script><script src="/motion.mjs" type="module"></script></body></html>';
-    const dir = 'dist'+url(lang,path);
+    const state = escapeScript({lang,t,formCopy,page:path});
+    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+sitePath('/studio.webp')+'">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="'+sitePath('/style.css')+'"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+(['','portfolio','case-studies'].includes(path)&&projects.some(project=>project.cover)?projectPreview:'')+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="'+sitePath('/app.mjs')+'" type="module"></script><script src="'+sitePath('/motion.mjs')+'" type="module"></script></body></html>';
+    const dir = 'dist'+routePath(lang,path);
     await mkdir(dir,{recursive:true});
     await writeFile(dir+'index.html',html.replaceAll('↗',arrow));
     if (indexable && !['quote','case-studies'].includes(path)) indexEntries.push({lang,path});
   }
 }
-await writeFile('dist/index.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KitaFold</title><meta http-equiv="refresh" content="0; url=./en/">'+(indexable ? '<link rel="canonical" href="'+origin+'/en/">' : '<meta name="robots" content="noindex,follow">')+'</head><body><a href="./en/">Continue to KitaFold</a></body></html>');
+await writeFile('dist/index.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KitaFold</title><meta http-equiv="refresh" content="0; url=./en/">'+(indexable ? '<link rel="canonical" href="'+origin+url('en')+'">' : '<meta name="robots" content="noindex,follow">')+'</head><body><a href="./en/">Continue to KitaFold</a></body></html>');
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+indexEntries.map(({lang,path})=>'<url><loc>'+escape(origin+url(lang,path))+'</loc>'+[...Object.keys(copy),'x-default'].map(l=>'<xhtml:link rel="alternate" hreflang="'+locale(l)+'" href="'+escape(origin+url(l==='x-default'?'en':l,path))+'"/>').join('')+'</url>').join('')+'</urlset>');
-await writeFile('dist/robots.txt',indexable?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n');
+await writeFile('dist/robots.txt',indexable?'User-agent: *\nAllow: /\nSitemap: '+origin+sitePath('/sitemap.xml')+'\n':'User-agent: *\nDisallow: /\n');
 console.log('Built '+Object.keys(paths).length * Object.keys(copy).length+' localized routes ('+(demo?'simulation':'production configuration')+')');
