@@ -108,6 +108,8 @@ function paint(scene, progress) {
 if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
   const canvases = [...document.querySelectorAll('[data-motion-canvas]')];
   const scenes = new Map();
+  const progressLine = document.querySelector('.reading-progress');
+  const projectMedia = new Map([...document.querySelectorAll('.project-media')].map(media=>[media,false]));
   const journeys = [...document.querySelectorAll('.journey-grid')].map(grid=>({
     grid, steps:[...grid.querySelectorAll('[data-journey-step]')]
   }));
@@ -119,6 +121,14 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
   function render() {
     frame = 0;
     if (!preference.matches) {
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      progressLine?.style.setProperty('--reading-progress', String(distance > 0 ? clamp(scrollY / distance) : 0));
+      for (const [media, visible] of projectMedia) {
+        if (!visible) continue;
+        const rect = media.getBoundingClientRect();
+        const shift = (clamp((innerHeight - rect.top) / (innerHeight + rect.height)) - .5) * (compact.matches ? 24 : 48);
+        media.style.setProperty('--project-shift', shift.toFixed(1) + 'px');
+      }
       for (const {grid,steps} of journeys) {
         const rect = grid.getBoundingClientRect();
         if (rect.bottom < 0 || rect.top > innerHeight) continue;
@@ -141,8 +151,11 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
         if (Math.abs(scene.progress - target) > .002) schedule();
         else scene.progress = target;
       }
-      paint(scene, scene.progress);
-      scene.canvas.dataset.motionReady = '';
+      if (scene.progress !== scene.painted) {
+        paint(scene, scene.progress);
+        scene.painted = scene.progress;
+        scene.canvas.dataset.motionReady = '';
+      }
     }
   }
 
@@ -155,6 +168,7 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
       const scene = scenes.get(target);
       const {width, height} = contentRect;
       const ratio = Math.min(devicePixelRatio || 1, 1.6);
+      scene.painted = null;
       scene.width = width;
       scene.height = height;
       target.width = Math.round(width * ratio);
@@ -163,6 +177,13 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
     }
     schedule();
   });
+  if (projectMedia.size) {
+    const mediaObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) projectMedia.set(entry.target, entry.isIntersecting);
+      schedule();
+    });
+    for (const media of projectMedia.keys()) mediaObserver.observe(media);
+  }
   for (const canvas of canvases) {
     const ctx = canvas.getContext('2d');
     if (!ctx) continue;
@@ -178,6 +199,17 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
   addEventListener('scroll', () => { if (!preference.matches) schedule(); }, {passive:true});
   preference.addEventListener('change', schedule);
 
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    for (const surface of document.querySelectorAll('.service-tile, .plan, .project-card')) {
+      surface.addEventListener('pointermove', event => {
+        if (preference.matches) return;
+        const {left, top} = surface.getBoundingClientRect();
+        surface.style.setProperty('--spot-x', (event.clientX-left).toFixed(1)+'px');
+        surface.style.setProperty('--spot-y', (event.clientY-top).toFixed(1)+'px');
+      }, {passive:true});
+    }
+  }
+
   const reveal = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
@@ -186,7 +218,7 @@ if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
     }
   }, {rootMargin:'0px 0px -24px'});
   if (!preference.matches) {
-    for (const node of document.querySelectorAll('main .section > h2,main .section-head,main .service-tile,main .plan,main .workflow li,main .faq,main fieldset,main .banner > div,main .project-card,main .order-steps li,main .policy-body section')) {
+    for (const node of document.querySelectorAll('main .section > h2,main .growth-transition > h2,main .section-head,main .service-tile,main .plan,main .workflow li,main .faq,main fieldset,main .banner > div,main .project-card,main .order-steps li,main .policy-body section')) {
       if (node.getBoundingClientRect().top < innerHeight) continue;
       let earlier = node.previousElementSibling;
       let order = 0;

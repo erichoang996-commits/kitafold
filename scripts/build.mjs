@@ -146,13 +146,21 @@ for (const [lang,t] of Object.entries(copy)) {
   }).join('')+'</ol></div></section>';
   const projectTitle = lang === 'zh' ? '作品集' : t.work;
   const filterAll = {en:'All projects',zh:'全部作品',ms:'Semua projek',th:'ทุกโครงการ',vi:'Tất cả dự án',km:'គម្រោងទាំងអស់'}[lang];
+  const interfaceCopy = {
+    en:['Menu','Preview image','Close preview'],zh:['菜单','预览作品','关闭预览'],
+    ms:['Menu','Pratonton imej','Tutup pratonton'],th:['เมนู','ดูภาพตัวอย่าง','ปิดภาพตัวอย่าง'],
+    vi:['Menu','Xem trước hình ảnh','Đóng bản xem trước'],km:['ម៉ឺនុយ','មើលរូបភាពជាមុន','បិទការមើលជាមុន']
+  }[lang];
   const projectFilters = [...new Set(projects.map(project=>project.category))];
   const projectCards = '<div class="portfolio-ui"><div class="project-filters" hidden aria-label="'+escape(projectTitle)+'">'+['all',...projectFilters].map(category=>'<button type="button" data-project-filter="'+category+'" aria-pressed="'+(category==='all')+'">'+escape(category==='all'?filterAll:t[category])+'</button>').join('')+'</div><div class="project-grid">'+projects.map(project=>{
     const title = escape(localized(project.title,lang));
-    const cover = project.cover ? '<img src="/projects/'+escape(project.cover)+'" alt="'+escape(localized(project.coverAlt,lang))+'" loading="lazy" width="1280" height="800">' : '';
+    const cover = project.cover ? '<a class="project-media" href="/projects/'+escape(project.cover)+'" data-project-preview><img src="/projects/'+escape(project.cover)+'" alt="'+escape(localized(project.coverAlt,lang))+'" loading="lazy" width="1280" height="800"><span class="project-preview-action">'+icon('search')+interfaceCopy[1]+'</span></a>' : '';
     const projectUrl = project.url === '/en/' ? url(lang) : project.url;
     return '<article class="project-card" data-project-category="'+project.category+'"><div class="project-cover">'+cover+'</div><div class="project-content"><p class="eyebrow">'+escape(t[project.category])+(project.year?' · '+project.year:'')+'</p><h3>'+title+'</h3><p>'+escape(localized(project.description,lang))+'</p>'+(project.stack?.length?'<ul class="project-tags">'+project.stack.map(tag=>'<li>'+escape(tag)+'</li>').join('')+'</ul>':'')+(projectUrl?'<a class="project-link" href="'+escape(projectUrl)+'">'+t.details+arrow+'</a>':'')+'</div></article>';
   }).join('')+'</div></div>';
+  const projectPreview = '<dialog class="project-preview" id="project-preview" aria-labelledby="project-preview-title">'+
+    '<div class="project-preview-bar"><h2 id="project-preview-title"></h2><form method="dialog"><button type="submit">'+icon('close')+interfaceCopy[2]+'</button></form></div>'+
+    '<figure></figure></dialog>';
   const policyPages = Object.fromEntries(Object.entries(policyContent).map(([key,translations])=>{
     const [title,lead,items] = translations[lang] ?? translations.en;
     return [key, introPolicy(title,lead,items,translations[lang] ? locale(lang) : 'en')];
@@ -217,7 +225,17 @@ for (const [lang,t] of Object.entries(copy)) {
     const description = policyContent[path] ? (policyContent[path][lang] ?? policyContent[path].en)[1] : path === 'seo' && sales.seoBody ? sales.seoBody : path ? pageLabel + ' · ' + t.intro : sales.lead ?? t.intro;
     const canonical = indexable ? '<link rel="canonical" href="'+origin+url(lang,path)+'">'+Object.keys(copy).map(l=>'<link rel="alternate" hreflang="'+locale(l)+'" href="'+origin+url(l,path)+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+origin+url('en',path)+'">' : '';
     const languageMenu = '<details id="language-picker" class="language-picker"><summary aria-label="'+t.languages+'">'+flag(lang)+'<span>'+languages[lang]+'</span>'+icon('chevron')+'</summary><ul>'+Object.entries(languages).map(([l,label])=>'<li><a href="'+url(l,path)+'" hreflang="'+locale(l)+'" lang="'+locale(l)+'" data-language="'+l+'"'+(l===lang?' aria-current="true"':'')+'>'+flag(l)+'<span>'+label+'</span>'+(l===lang?icon('check'):'')+'</a></li>').join('')+'</ul></details>';
-    const nav = '<header><div class="wrap nav"><a class="logo" href="'+url(lang)+'" aria-label="KitaFold">'+logo+'</a><nav aria-label="'+t.services+'">'+link('services',icon('layout')+t.services)+link('portfolio',icon('briefcase')+t.work)+link('about',icon('info')+t.about)+link('contact',icon('mail')+t.contact)+'</nav><div class="nav-controls">'+languageMenu+link('quote',icon('calculator')+t.quote,'class="button nav-cta"')+'</div></div></header>';
+    const navLinks = [['services', t.services, 'layout'],['portfolio',projectTitle,'briefcase'],['about',t.about,'info'],['contact',t.contact,'mail']];
+    const serviceGroup = ['services','website-design','e-commerce','landing-page','business-website','booking-website','seo','maintenance','saas','ai'];
+    const currentNav = serviceGroup.includes(path) ? 'services' : path === 'case-studies' ? 'portfolio' : path;
+    const nav = '<header class="site-header"><div class="wrap nav"><a class="logo" href="'+url(lang)+'" aria-label="KitaFold">'+logo+'</a>'+
+      '<nav id="site-navigation" aria-label="'+interfaceCopy[0]+'">'+navLinks.map(([route,label,mark])=>link(route,icon(mark)+label,
+        path===route?'aria-current="page"':currentNav===route?'class="nav-current"':'')).join('')+
+      link('quote',icon('calculator')+t.quote,'class="mobile-quote-link"'+(path==='quote'?' aria-current="page"':''))+'</nav>'+
+      '<div class="nav-controls">'+languageMenu+link('quote',icon('calculator')+t.quote,'class="button nav-cta"'+(path==='quote'?' aria-current="page"':''))+
+      '<button class="site-menu" type="button" hidden aria-label="'+interfaceCopy[0]+'" aria-controls="site-navigation" aria-expanded="false">'+icon('menu')+'<span>'+interfaceCopy[0]+'</span></button></div></div>'+
+      '<div class="reading-progress" aria-hidden="true"></div></header>';
+
     const foot = '<footer><div class="wrap"><div class="foot-top"><a class="logo" href="'+url(lang)+'">'+logo+'</a><label>'+icon('coin')+t.currency+' <select id="currency"><option value="auto">↻ '+({en:'Automatic',zh:'自动',ms:'Automatik',th:'อัตโนมัติ',vi:'Tự động',km:'ស្វ័យប្រវត្តិ'}[lang])+'</option>'+[...new Set(['USD',...Object.values(countryCurrency)])].map(c=>'<option value="'+c+'">'+c+' · '+new Intl.DisplayNames([locale(lang)],{type:'currency'}).of(c)+'</option>').join('')+'</select></label></div><p>'+t.localDisclaimer+'</p><div class="foot-links">'+['services','portfolio','insights','faq','terms','privacy','cookies','refunds','delivery','contact'].map(r=>link(r,policyContent[r]?policyTitle(r):r==='portfolio'?projectTitle:t[paths[r]])).join('')+'</div>'+(gtm?'<button id="analytics-consent" type="button" class="consent"></button>':'')+'<small>© '+new Date().getFullYear()+' KitaFold</small></div></footer>';
     const organization = {'@type':'Organization','@id':origin+'/#organization',name:'KitaFold',url:origin,description:t.intro};
     const graph = [organization];
@@ -230,7 +248,7 @@ for (const [lang,t] of Object.entries(copy)) {
     }
     const schema = indexable ? '<script type="application/ld+json">'+escapeScript({'@context':'https://schema.org','@graph':graph})+'</script>' : '';
     const state = escapeScript({lang,t,formCopy});
-    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+'/pavilion.webp">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="/style.css"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="/app.mjs" type="module"></script><script src="/motion.mjs" type="module"></script></body></html>';
+    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+'/pavilion.webp">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="/style.css"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+(['','portfolio','case-studies'].includes(path)&&projects.some(project=>project.cover)?projectPreview:'')+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="/app.mjs" type="module"></script><script src="/motion.mjs" type="module"></script></body></html>';
     const dir = 'dist'+url(lang,path);
     await mkdir(dir,{recursive:true});
     await writeFile(dir+'index.html',html.replaceAll('↗',arrow));

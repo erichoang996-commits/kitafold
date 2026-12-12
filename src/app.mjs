@@ -212,3 +212,51 @@ for (const gallery of document.querySelectorAll('.portfolio-ui')) {
     }
   });
 }
+
+const siteMenu = document.querySelector('.site-menu');
+const siteNavigation = document.querySelector('#site-navigation');
+const mobileNavigation = matchMedia('(max-width: 670px)');
+const setMenuOpen = open => {
+  siteMenu.setAttribute('aria-expanded', String(open));
+  siteNavigation.inert = mobileNavigation.matches && !open;
+};
+function adjustNavigation() {
+  siteMenu.hidden = !mobileNavigation.matches;
+  setMenuOpen(false);
+}
+adjustNavigation();
+mobileNavigation.addEventListener('change', adjustNavigation);
+siteMenu.addEventListener('click', () => {
+  const open = siteMenu.getAttribute('aria-expanded') !== 'true';
+  languagePicker.open = false;
+  setMenuOpen(open);
+  if (open) siteNavigation.querySelector('a').focus({preventScroll:true});
+});
+languageSummary.addEventListener('click', () => setMenuOpen(false));
+document.addEventListener('click', event => {
+  if (!siteNavigation.contains(event.target) && !siteMenu.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || siteMenu.getAttribute('aria-expanded') !== 'true') return;
+  setMenuOpen(false);
+  siteMenu.focus();
+});
+
+const preview = document.querySelector('#project-preview');
+if (preview?.showModal) {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-project-preview]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const cover = link.querySelector('img');
+    const image = new Image();
+    image.src = link.href;
+    image.alt = cover.alt;
+    preview.querySelector('h2').textContent = link.closest('.project-card').querySelector('h3').textContent;
+    preview.querySelector('figure').replaceChildren(image);
+    preview.showModal();
+  });
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+}

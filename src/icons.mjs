@@ -17,6 +17,8 @@ const marks = {
   check:'<path d="m5 12 4 4L19 6"/>',
   chat:'<path d="M20 11.5a7.5 7.5 0 0 1-10.7 6.8L4 20l1.7-5.3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11h6"/>',
   download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
+  menu:'<path d="M4 8h16M4 16h16"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 };
 export const icon = name => '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="ui-icon" aria-hidden="true">' + marks[name] + '</svg>';
