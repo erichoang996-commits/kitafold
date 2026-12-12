@@ -19,15 +19,6 @@ export const packageNames = {
   km:['ទំព័រចុះចត','គេហទំព័រម៉ាកផ្ទាល់ខ្លួន','គេហទំព័រស្នាដៃ','គេហទំព័រអាជីវកម្ម','គេហទំព័រសាជីវកម្ម','គេហទំព័រកាតាឡុកផលិតផល','គេហទំព័រលក់ទំនិញ','ភោជនីយដ្ឋាន និងម៉ឺនុយ QR','គេហទំព័រកក់ពេល','គេហទំព័រអចលនទ្រព្យ','គេហទំព័រប្លុក','គេហទំព័រព្រឹត្តិការណ៍','គេហទំព័រវគ្គសិក្សា','គេហទំព័រសណ្ឋាគារ','គេហទំព័រភ្នាក់ងារទេសចរណ៍']
 };
 
-export const heroLines = {
-  en:['Powerful websites.','Smarter business.','Bigger possibilities.'],
-  zh:['强大的网站。','更智能的业务。','更广阔的可能。'],
-  ms:['Laman web berkuasa.','Perniagaan lebih pintar.','Peluang lebih luas.'],
-  th:['เว็บไซต์ทรงพลัง','ธุรกิจที่ฉลาดขึ้น','โอกาสที่กว้างขึ้น'],
-  vi:['Website mạnh mẽ.','Kinh doanh thông minh hơn.','Nhiều khả năng hơn.'],
-  km:['គេហទំព័រដ៏មានថាមពល។','អាជីវកម្មកាន់តែឆ្លាតវៃ។','លទ្ធភាពកាន់តែទូលំទូលាយ។']
-};
-
 export const translatedFaq = {
   zh:[['我该选哪个套餐？','单次活动可选择落地页。企业网站适合展示多项服务。需要在线结账和支付接口时，可选择电商网站。'],['标准网站包括什么？','响应式设计、一种语言、上线协助，以及套餐列出的页面和修改次数。托管和付费工具另行报价。'],['如何付款？','标准项目启动前支付 50% 订金，上线前付清尾款。大型项目可按里程碑付款。'],['能保证 Google 排名吗？','SEO 服务覆盖调研、实施和监测。排名和流量受项目范围以外的因素影响。']],
   ms:[['Pakej mana yang sesuai?','Halaman pendaratan sesuai untuk kempen tunggal. Laman perniagaan sesuai untuk pelbagai perkhidmatan. Pilih e-dagang jika anda memerlukan pembayaran dalam talian.'],['Apakah yang termasuk?','Reka bentuk responsif, satu bahasa, bantuan pelancaran, halaman dan semakan mengikut pakej. Pengehosan dan alat berbayar disebut harga berasingan.'],['Bagaimana pembayaran dibuat?','Deposit 50% untuk memulakan projek standard. Baki dibayar sebelum pelancaran. Projek besar boleh menggunakan bayaran mengikut peringkat.'],['Adakah kedudukan Google dijamin?','SEO meliputi penyelidikan, pelaksanaan dan pemantauan. Kedudukan dan trafik bergantung pada faktor luar.']],

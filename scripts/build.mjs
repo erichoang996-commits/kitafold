@@ -2,7 +2,7 @@ import { loadProjects, localized } from './portfolio.mjs';
 import { policyContent } from '../src/policies.mjs';
 import { icon } from '../src/icons.mjs';
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
-import { copy, languages, locale, packageNames, heroLines, translatedFaq, contactCopy } from '../src/i18n.mjs';
+import { copy, languages, locale, packageNames, translatedFaq, contactCopy, imageAlt } from '../src/i18n.mjs';
 import { countryCurrency } from '../src/model.mjs';
 
 const read = async path => JSON.parse(await readFile(path,'utf8'));
@@ -31,7 +31,6 @@ const version = demo ? 'demo' : approved.version;
 const indexable = Boolean(origin && !demo && approved.version && catalog.packages.every(item => Number.isSafeInteger(prices[item.id]) && prices[item.id] > 0));
 const escape = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const money = cents => Number.isSafeInteger(cents) && cents > 0 ? 'US$' + (cents / 100).toFixed(2) : '';
-const min = Math.min(...catalog.packages.map(item => prices[item.id]).filter(value => Number.isSafeInteger(value) && value > 0));
 const paths = {
   '':'headline',services:'services',about:'about','website-design':'website',
   'e-commerce':'commerce','landing-page':'website','business-website':'website',
@@ -48,7 +47,7 @@ const category = [
   ['maintenance','maintenance','Keep your website healthy and current.','shield']
 ];
 const arrow = '<svg class="arrow" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg>';
-const logo = '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path fill="#c8fb76" d="M2 25V8l9-5v17zM12 19l9-5 9 5-9 10zM12 17V3l16 9z"/></svg><span>KitaFold<span class="dot">.</span></span>';
+const logo = '<svg viewBox="0 0 32 32" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M2 25V8l9-5v17zM12 19l9-5 9 5-9 10zM12 17V3l16 9z"/></svg><span>KitaFold<span class="dot">.</span></span>';
 const url = (lang,path='') => '/' + lang + '/' + (path ? path.includes('#') ? path.replace('#','/#') : path + '/' : '');
 const flagCodes = {en:'gb',zh:'cn',ms:'my',th:'th',vi:'vn',km:'kh'};
 const flag = language => '<img class="flag" src="/flags/'+flagCodes[language]+'.svg" alt="" width="22" height="16">';
@@ -58,7 +57,7 @@ await mkdir('dist',{recursive:true});
 await mkdir('dist/flags',{recursive:true});
 for (const code of Object.values(flagCodes)) await copyFile('src/flags/'+code+'.svg','dist/flags/'+code+'.svg');
 await copyFile('src/flags/LICENSE','dist/flags/LICENSE');
-for (const file of ['style.css','app.mjs','model.mjs','icons.mjs','motion.mjs','pavilion.webp']) await copyFile('src/' + file,'dist/' + file);
+for (const file of ['style.css','app.mjs','model.mjs','icons.mjs','motion.mjs','pavilion.webp','studio.webp']) await copyFile('src/' + file,'dist/' + file);
 await writeFile('dist/data.mjs','export default ' + JSON.stringify({catalog,prices,rates,version,demo,contact:{email,whatsapp},countryCurrency,packageNames,gtm}) + ';\n');
 const projects = await loadProjects();
 const indexEntries = [];
@@ -70,8 +69,6 @@ for (const [lang,t] of Object.entries(copy)) {
   const price = (id,kind) => '<strong class="price" data-cents="' + (prices[id] ?? '') + '">' + (money(prices[id]) ? (kind === 'starting' ? t.starting.replace(/Websites from/,'From') + ' ' : '') + money(prices[id]) + (kind === 'monthly' ? ' / mo' : '') : t.custom) + '</strong><small class="estimate"></small>';
   const sales = {
     en:{
-      headline:['Get found.','Win their trust.','Make enquiries easier.'],
-      lead:'Give customers a website they can find, understand and act on. Start with your scope and see the budget before you commit.',
       estimate:'Estimate my website',
       seePackages:'Find my package',
       choose:'Price this package',
@@ -80,8 +77,6 @@ for (const [lang,t] of Object.entries(copy)) {
       fit:{p1:'One page for a campaign, launch or a focused offer.',p4:'A structured site for businesses that need more qualified enquiries.',p7:'A storefront that helps customers browse, choose and check out.'}
     },
     zh:{
-      headline:['让客户找到你。','看懂你的价值，','然后主动联系你。'],
-      lead:'网站设计、SEO 和询盘路径一起规划。先选适合你业务的套餐，算清预算，再决定下一步。',
       estimate:'先算我的建站预算',
       seePackages:'找到适合我的套餐',
       choose:'计算此套餐预算',
@@ -94,7 +89,6 @@ for (const [lang,t] of Object.entries(copy)) {
     vi:{estimate:'Tính ngân sách website',seePackages:'Tìm gói phù hợp',choose:'Tính chi phí gói này'},
     km:{estimate:'ប៉ាន់ស្មានថវិកាគេហទំព័រ',seePackages:'រកកញ្ចប់សមរម្យ',choose:'គណនាតម្លៃកញ្ចប់'}
   }[lang];
-  const headline = sales.headline ?? heroLines[lang];
   const card = (p,i) => '<article class="plan" data-package="' + p.id + '"><span class="plan-icon">' + icon(['layout','brand','spark','layout','shield','bag','bag'][i % 7]) + '</span><h3>' + name(p) + '</h3>' + (sales.fit?.[p.id] ? '<p class="plan-fit">'+escape(sales.fit[p.id])+'</p>' : '') + price(p.id) + '<div class="plan-meta">' + p.pages + ' ' + t.pages + ' <span>·</span> 1 ' + t.languages + ' <span>·</span> ' + p.revisions + ' ' + t.revisions + '</div><ul>' + p.features.slice(0,3).map(v=>'<li>'+icon('check')+v+'</li>').join('') + '</ul><details><summary>' + t.details + '</summary><ul>' + p.features.slice(3).map(v=>'<li>'+v+'</li>').join('') + '</ul><p>' + (p.exclusions ?? '') + '</p></details>' + link('quote',sales.choose + ' <span>↗</span>','class="plan-button" data-select="' + p.id + '"') + '</article>';
   const cards = list => '<div class="plans">' + list.map(card).join('') + '</div>';
   const services = group => '<div class="plans">' + catalog.services.filter(p=>p.group===group).map(p=>'<article class="plan"><h3>'+p.name+'</h3>'+price(p.id,p.kind)+'<p>'+p.description+'</p>'+link(p.kind==='starting'?'contact':'quote',t.enquire+' ↗','class="plan-button"')+'</article>').join('') + '</div>';
@@ -108,8 +102,6 @@ for (const [lang,t] of Object.entries(copy)) {
     ['Can you guarantee Google rankings?', 'SEO services cover research, implementation and monitoring. Rankings and traffic depend on factors outside the project scope.']
   ]).map(([q,a])=>'<details class="faq"><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
   const workflow = '<ol class="workflow">'+['Choose a service','Discuss requirements','Confirm your quote','Pay the deposit','Design and development','Review and revisions','Final payment','Launch','Ongoing growth'].map(v=>'<li>'+v+'</li>').join('')+'</ol>';
-  const motionCanvas = offset => '<canvas data-motion-canvas="'+offset+'" aria-hidden="true"></canvas>';
-  const ribbon = '<svg class="section-ribbon" viewBox="0 0 1240 230" preserveAspectRatio="none" aria-hidden="true"><path d="M-90 225C120 224 251 169 373 179S584 222 735 153 935 19 1060 58 1191 80 1310 8"/><path d="M-90 243C120 232 251 180 373 190S584 239 735 168 935 39 1060 75 1191 88 1310 21"/><path d="M-90 207C120 210 251 153 373 164S584 200 735 136 935 2 1060 42 1191 66 1310 -10"/></svg>';
   const actionCopy = {
     en:['Have a project in mind?','Get an estimated price in minutes. Share your brief for a confirmed scope and quote before you commit.','Pick a package. See what it will cost.','Compare what is included, then choose a package to open your estimate. Adjust pages, languages or extras as needed.','Share your requirements and preferred timeline. Your written proposal will confirm the work, cost and next steps.','Start with three steps','Choose a package','Build your estimate','Send your brief','See our work'],
     zh:['想把你的项目做出来？','几分钟内先看预算。把需求发给我们，确认范围和书面报价后再决定。','选好套餐，马上看预算。','先比较每个套餐包含的内容，选中后就能生成预算。页面、语言和附加功能都可以调整。','告诉我们你想做什么、希望何时上线。我们会在书面报价中确认服务范围、费用和下一步。','三步启动你的项目','选择套餐','生成预算','发送项目需求','查看作品集'],
@@ -136,11 +128,11 @@ for (const [lang,t] of Object.entries(copy)) {
   }[lang] ?? [[t.website,t.serviceIntro],[t.seo,t.serviceIntro],[t.quote,actionCopy[4]]];
   const journeyLinks = [['website-design',t.website,'layout'],['seo',t.seo,'search'],['quote',t.quote,'calculator']];
   const journeyScreens = [
-    '<div class="journey-browser"><div class="mock-top"><b>KitaFold</b><span>'+t.services+'</span><span>'+t.contact+'</span></div><div class="mock-site"><div><strong>'+t.website+'</strong><span>'+t.explore+'</span></div>'+motionCanvas(.34)+'</div><div class="mock-tiles"><span>'+t.website+'</span><span>'+t.seo+'</span><span>'+t.maintenance+'</span></div></div>',
+    '<div class="journey-browser"><div class="mock-top"><b>KitaFold</b><span>'+t.services+'</span><span>'+t.contact+'</span></div><div class="mock-site"><div><strong>'+t.website+'</strong><span>'+t.explore+'</span></div><img src="/studio.webp" alt="" loading="lazy" width="1200" height="800"></div><div class="mock-tiles"><span>'+t.website+'</span><span>'+t.seo+'</span><span>'+t.maintenance+'</span></div></div>',
     '<div class="journey-browser mock-search"><div class="mock-top">'+icon('search')+'<span>'+t.website+' · '+t.seo+'</span></div><div class="mock-result"><small>kitafold.com › '+t.services+'</small><strong>'+t.website+' | KitaFold</strong><p>'+t.intro+'</p></div><div class="mock-tags"><span>Title tag</span><span>Meta description</span><span>Internal links</span></div></div>',
     '<div class="journey-browser mock-quote"><div class="mock-top">'+icon('calculator')+'<span>'+t.quote+'</span></div><div class="mock-tiles"><span>'+t.pages+'</span><span>'+t.languages+'</span><span>'+t.addons+'</span></div><div class="mock-result"><small>'+t.review+'</small><strong>'+t.pricePending+'</strong><p>'+t.localDisclaimer+'</p></div></div>'
   ];
-  const journey = '<section class="wrap section journey"><h2>'+actionCopy[5]+'</h2><div class="journey-grid" data-journey-active="0"><div class="journey-stage" aria-hidden="true">'+ribbon+journeyScreens.map((screen,index)=>'<div class="journey-screen" data-journey-screen="'+index+'">'+screen+'</div>').join('')+'</div><ol class="journey-steps">'+journeyCopy.map(([title,description],index)=>{
+  const journey = '<section class="wrap section journey"><h2>'+actionCopy[5]+'</h2><div class="journey-grid" data-journey-active="0"><div class="journey-stage" aria-hidden="true">'+journeyScreens.map((screen,index)=>'<div class="journey-screen" data-journey-screen="'+index+'">'+screen+'</div>').join('')+'</div><ol class="journey-steps">'+journeyCopy.map(([title,description],index)=>{
     const [route,label,mark] = journeyLinks[index];
     return '<li data-journey-step="'+index+'"><article><span class="plan-icon">'+icon(mark)+'</span><h3>'+escape(title)+'</h3><p>'+escape(description)+'</p>'+link(route,label+' '+arrow,'class="text-link"')+'</article></li>';
   }).join('')+'</ol></div></section>';
@@ -168,42 +160,71 @@ for (const [lang,t] of Object.entries(copy)) {
   function introPolicy(title,lead,items,policyLang){
     return '<article class="policy-page" lang="'+policyLang+'">'+intro(escape(title),escape(lead))+'<div class="wrap policy-body">'+items.map(([heading,body])=>'<section><h2>'+escape(heading)+'</h2><p>'+escape(body)+'</p></section>').join('')+link('contact',t.contact+' '+arrow,'class="button primary"')+'</div></article>';
   }
-  const banner = '<section class="wrap section"><div class="banner motion-band">'+motionCanvas(.65)+ribbon+'<div><h2>'+actionCopy[0]+'</h2><p>'+actionCopy[1]+'</p></div>'+link('quote',sales.estimate+' ↗','class="button primary"')+'</div></section>';
-  function intro(title,desc='') { return '<section class="motion-intro">'+motionCanvas(.05)+'<div class="wrap page-intro"><p class="eyebrow">KITAFOLD / '+t.serviceLabel+'</p><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div></section>'; }
+  const banner = '<section class="wrap section"><div class="banner"><div><h2>'+actionCopy[0]+'</h2><p>'+actionCopy[1]+'</p></div>'+link('quote',sales.estimate+' ↗','class="button primary"')+'</div></section>';
+  function intro(title,desc='') { return '<section class="page-heading"><div class="wrap page-intro"><h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div></section>'; }
   const comparison = '<div class="table-wrap"><table><thead><tr><th scope="col">'+t.packages+'</th><th scope="col">USD</th><th scope="col">'+t.pages+'</th><th scope="col">'+t.languages+'</th><th scope="col">'+t.revisions+'</th></tr></thead><tbody>'+catalog.packages.map(p=>'<tr><th scope="row">'+p.name+'</th><td>'+price(p.id)+'</td><td>'+p.pages+'</td><td>1</td><td>'+p.revisions+'</td></tr>').join('')+'</tbody></table></div>';
   const addons = [...new Set(catalog.addons.map(a=>a.group))].map(group=>'<details class="faq"><summary>'+group+'</summary><ul class="cost-list">'+catalog.addons.filter(a=>a.group===group).map(a=>'<li><span>'+a.name+(a.unit?' / '+a.unit:'')+'</span>'+price(a.id,a.kind)+'</li>').join('')+'</ul></details>').join('');
   const quoteForm = '<div class="wrap quote-layout"><form id="quotation"><fieldset><legend>'+t.packages+'</legend><label>'+t.select+'<select name="package"><option value="">'+t.none+'</option>'+catalog.packages.map(p=>'<option value="'+p.id+'">'+name(p)+'</option>').join('')+'</select></label><div class="inputs"><label>'+t.addPages+'<input type="number" min="0" max="100" name="pages" value="0"></label><label>'+t.languages+'<input type="number" min="1" max="6" name="languages" value="1"></label><label>'+t.products+'<input type="number" min="0" max="1000" name="products" value="0"></label></div></fieldset><fieldset><legend>'+t.addons+'</legend>'+[...new Set(catalog.addons.map(a=>a.group))].map(group=>'<details><summary>'+group+'</summary><div class="checks">'+catalog.addons.filter(a=>a.group===group&&!/^additional-(standard-page|language|\d+-products)$/.test(a.id)).map(a=>'<label><input type="checkbox" name="addon" value="'+a.id+'"><span>'+a.name+'</span></label>').join('')+'</div></details>').join('')+'</fieldset><fieldset><legend>'+t.monthly+'</legend>'+[['seo','SEO','seo'],['maintenance','Maintenance','maintenance']].map(([field,group,key])=>'<label>'+t[key]+'<select name="'+field+'"><option value="">'+t.none+'</option>'+catalog.services.filter(a=>a.group===group).map(a=>'<option value="'+a.id+'">'+a.name+'</option>').join('')+'</select></label>').join('')+'</fieldset></form><details class="quote-summary" id="quote-panel" open><summary>'+icon('calculator')+t.review+' <span id="quote-glance"></span></summary><div id="summary" aria-live="polite"></div><div class="quote-buttons"><button type="button" data-action="copy">'+icon('copy')+t.copy+'</button><button type="button" data-action="print">'+icon('print')+t.print+'</button><button type="button" data-action="reset">'+icon('reset')+t.reset+'</button></div><p id="quote-feedback" role="status"></p>'+link('contact',t.enquire+' ↗','class="button primary" id="request-final"')+'</details></div>';
   const contactForm = '<div class="wrap quote-layout"><form id="enquiry"><fieldset><legend>'+t.enquire+'</legend>'+[[t.name,'name','text',true],[formCopy[0],'business','text'],[t.email,'email','email',true],[formCopy[1],'phone','tel'],[t.country,'country','text'],[t.languages,'language','text'],[formCopy[2],'industry','text'],[t.website,'website','text'],[t.addons,'features','text'],[formCopy[3],'budget','text'],[formCopy[4],'date','date'],[formCopy[5],'url','url']].map(([label,name,type,req])=>'<label>'+label+'<input name="'+name+'" type="'+type+'" '+(req?'required':'')+' maxlength="200"></label>').join('')+'<label>'+t.description+'<textarea name="description" required maxlength="3000"></textarea></label><label class="check"><input type="checkbox" required> '+link('privacy',formCopy[6])+'</label><button class="button primary" type="submit">'+(email?t.enquire:formCopy[7])+'</button><p role="status" id="contact-feedback"></p></fieldset></form><aside class="plan">'+icon('mail')+'<h2>'+t.contact+'</h2>'+(email?'<a href="mailto:'+escape(email)+'">'+escape(email)+'</a>':'<p>'+formCopy[8]+'</p>')+(whatsapp?'<a href="https://wa.me/'+whatsapp+'">WhatsApp ↗</a>':'')+'</aside></div>';
   const featured = [catalog.packages[0],catalog.packages[3],catalog.packages[6]];
-  const growthLine = {
-    en:'From discovery to enquiry.',
-    zh:'从被找到，到被选择。',
-    ms:'Daripada carian kepada pertanyaan.',
-    th:'จากการค้นหาสู่การสอบถาม',
-    vi:'Từ tìm kiếm đến liên hệ.',
-    km:'ពីការស្វែងរកដល់ការទាក់ទង។'
+  const editorial = {
+    en:['Websites built', 'to move business.', 'We design and develop websites, then make it easier for the right customers to find you.', 'Explore services','Selected work'],
+    zh:['做一个好网站，', '让生意往前走。','从网站设计与开发，到 SEO 和询盘体验。让想买的人找得到你，也更容易联系你。','探索服务','精选作品'],
+    ms:['Laman web untuk', 'mengembangkan perniagaan.',t.intro,t.explore,t.work],
+    th:['เว็บไซต์เพื่อ', 'การเติบโตของธุรกิจ',t.intro,t.explore,t.work],
+    vi:['Website giúp', 'doanh nghiệp tiến xa.',t.intro,t.explore,t.work],
+    km:['គេហទំព័រសម្រាប់', 'កំណើនអាជីវកម្ម។',t.intro,t.explore,t.work]
   }[lang];
-  const hero = '<div class="motion-story"><section class="hero hero-spotlight">'+
-    '<div class="motion-figure hero-atmosphere" aria-hidden="true">'+motionCanvas(0)+ribbon+'</div>'+
-    '<div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">'+icon('spark')+t.website+' <span>·</span> '+t.seo+'</p>'+
-    '<h1><span>'+headline[0]+' '+headline[1]+'</span><em>'+headline[2]+'</em></h1>'+
-    '<p class="hero-intro">'+(sales.lead ?? t.intro)+'</p>'+
-    '<div class="actions">'+link('quote',sales.estimate+' '+arrow,'class="button primary"')+
-    link('services#packages',sales.seePackages+' '+arrow,'class="button ghost"')+'</div>'+
-    '<p class="hero-price">'+(money(min)?t.starting+' <b>'+money(min)+'</b>':t.pricePending)+'</p>'+
-    '</div></div></section></div>';
-  const stats = '<div class="trust trust-facts"><div class="wrap">'+[
-    [catalog.packages.length,t.packages,'layout'],[Object.keys(languages).length,t.languages,'info'],['USD',t.quote,'coin']
-  ].map(([amount,label,mark])=>'<div>'+icon(mark)+'<strong>'+amount+'</strong><span>'+label+'</span></div>').join('')+'</div></div>';
-  const crossover = '<section class="growth-transition">'+ribbon+'<h2 class="wrap">'+growthLine+'</h2></section>';
-  const homepage = hero+stats+crossover+'<section class="wrap section home-services"><div class="section-head"><div><h2>'+t.serviceTitle+'</h2><p>'+t.serviceIntro+'</p></div>'+link('services',t.explore+' ↗','class="text-link"')+'</div>'+serviceGrid+'</section>'+journey+section(t.packages,cards(featured)+link('services#packages',t.all+' ↗','class="text-link"'),'packages')+section(projectTitle,projectCards+link('portfolio',actionCopy[9]+' ↗','class="text-link"'))+banner;
+  const serviceDescriptions = {
+    website:'把你的服务、差异和联系入口做成一个好用的网站。',
+    commerce:'从商品页到结账，把购买路径梳理清楚。',
+    seo:'用清晰的页面结构和内容，让目标客户更容易发现你。',
+    software:'把重复的工作流程交给自动化和内部工具。',
+    branding:'建立统一的视觉表达，让客户更容易记住你。',
+    maintenance:'上线后继续更新内容、检查网站并处理改动。'
+  };
+  const serviceStack = '<div class="service-stack">'+category.map(([key,path,desc,mark],index)=>
+    '<details name="home-services" class="service-panel" data-service-panel '+(index===0?'open':'')+'>'+
+    '<summary>'+icon(mark)+'<h3>'+t[key]+'</h3>'+icon('chevron')+'</summary>'+
+    '<div class="service-panel-body"><p>'+(lang==='zh'?serviceDescriptions[key]:lang==='en'?desc:t.serviceIntro)+'</p>'+
+    link(path,t.details+' '+arrow,'class="button ghost"')+'</div></details>').join('')+'</div>';
+  const hero = '<section class="editorial-hero wrap"><div class="hero-masthead"><h1>'+editorial[0]+'<br>'+editorial[1]+'</h1>'+
+    '<div class="hero-aside"><p>'+editorial[2]+'</p><div class="actions">'+link('quote',sales.estimate+' '+arrow,'class="button primary"')+
+    link('services#packages',sales.seePackages+' '+arrow,'class="text-link"')+'</div></div></div>'+
+    '<div class="editorial-art" data-parallax><img src="/studio.webp" alt="" fetchpriority="high" width="1536" height="1024">'+
+    '<div class="art-actions">'+link('services',editorial[3]+' '+arrow,'class="button pill-light"')+'<span>'+t.website+' · '+t.seo+'</span></div></div></section>';
+  const selectedWork = '<section class="work-band"><div class="wrap section"><div class="section-head"><h2>'+editorial[4]+'</h2>'+
+    link('portfolio',actionCopy[9]+' '+arrow,'class="text-link"')+'</div>'+projectCards+'</div></section>';
+  const homepage = hero+'<section class="wrap section service-editorial"><div class="service-heading"><h2>'+t.serviceTitle+'</h2><p>'+t.serviceIntro+'</p></div>'+
+    serviceStack+'</section>'+selectedWork+journey+
+    section(t.packages,cards(featured)+link('services#packages',t.all+' '+arrow,'class="text-link"'),'packages')+banner;
+  const guides = ({
+    zh:[
+      ['选对网站方案','如果你希望访客完成一个明确的动作，例如预约或询价，优先做一页聚焦的落地页。需要展示完整服务、案例和团队时，企业网站更合适。需要商品管理、结账和运费规则时，选择电商方案。','website-design'],
+      ['SEO 从网站结构开始','为每项核心服务安排一个页面，使用访客听得懂的标题和描述，在相关内容间建立清楚的链接。新站上线后再用搜索数据验证用户实际使用的词和浏览路径。','seo'],
+      ['准备一份能估价的建站需求','列出预计页数、语言、需保留或迁移的内容，以及预约、支付等功能。把必须上线的内容和可以后补的功能分开，预算和交付范围会更容易确认。','quote']
+    ],
+    en:[
+      ['Choose the right website scope','Start with the action you want a visitor to take. A landing page is a good fit for one focused offer. Use a business website to explain multiple services and share work, and choose ecommerce for products, checkout and shipping.','website-design'],
+      ['Plan SEO into your website','Give each core offer a page with a clear title and relevant description. Link related pages so visitors can move naturally from a question to a service. After launch, check which searches actually bring people to your site.','seo'],
+      ['Prepare a brief you can price','List your pages, languages and content to migrate, then identify features such as booking or payments. Separate launch essentials from later additions to make your budget and schedule easier to agree on.','quote']
+    ]
+  })[lang] ?? [
+    [t.website,t.serviceIntro,'website-design'],
+    [t.seo,t.intro,'seo'],
+    [t.quote,actionCopy[4],'quote']
+  ];
+  const insights = '<section class="wrap section" aria-label="'+t.insights+'"><div class="insight-grid">'+guides.map(([title,body,route],index)=>
+    '<article class="insight-card"><div class="insight-art insight-art-'+index+'" aria-hidden="true">'+
+    (index===0?'<img src="/studio.webp" alt="" loading="lazy" width="1536" height="1024">':icon(index===1?'search':'calculator'))+'</div>'+
+    '<div class="insight-copy"><h2>'+escape(title)+'</h2><p>'+escape(body)+'</p>'+link(route,t.details+' '+arrow,'class="text-link"')+'</div></article>').join('')+'</div></section>';
   const packagePage = (title,ids) => intro(title,t.serviceIntro)+section(t.packages,cards(catalog.packages.filter(p=>ids.includes(p.id))))+banner;
   const pages = {
     '':homepage,
-    services:'<section class="pricing-hero motion-intro">'+motionCanvas(.24)+'<div class="wrap pricing-hero-grid"><div><p class="eyebrow">'+t.eyebrow+'</p><h1>'+t.services+'</h1><p>'+t.serviceIntro+'</p><div class="actions">'+link('services#packages',t.packages+' ↓','class="button primary"')+link('quote',t.quote+' ↗','class="button ghost"')+'</div></div><div class="pricing-jump">'+[['comparison',t.comparison],['addons',t.addons],['monthly',t.monthly]].map(([id,label])=>link('services#'+id,label+' <span>↓</span>')).join('')+'</div></div></section>'+section(actionCopy[2],'<p class="section-lead">'+actionCopy[3]+'</p>'+cards(featured),'packages')+section(t.serviceTitle,serviceGrid)+section(t.all,cards(catalog.packages.filter(p=>!featured.includes(p))))+journey+section(t.comparison,comparison,'comparison')+section(t.commerce,cards([catalog.packages[6]]))+section(t.addons,addons,'addons')+section(t.seo,services('SEO'))+section(t.maintenance,services('Maintenance'),'monthly')+section(t.branding,'<p>Logo design, identity, banners and social graphics for consistent digital campaigns.</p>','branding')+section(t.software,services('SaaS & Automation'))+section('SaaS subscriptions',subscriptions)+section(t.workflow,workflow)+section(t.faq,faq)+banner,
+    services:'<section class="pricing-hero"><div class="wrap pricing-hero-grid"><div><h1>'+t.services+'</h1><p>'+t.serviceIntro+'</p><div class="actions">'+link('services#packages',t.packages+' ↓','class="button primary"')+link('quote',t.quote+' ↗','class="button ghost"')+'</div></div><div class="pricing-jump">'+[['comparison',t.comparison],['addons',t.addons],['monthly',t.monthly]].map(([id,label])=>link('services#'+id,label+' <span>↓</span>')).join('')+'</div></div></section>'+section(actionCopy[2],'<p class="section-lead">'+actionCopy[3]+'</p>'+cards(featured),'packages')+section(t.serviceTitle,serviceGrid)+section(t.all,cards(catalog.packages.filter(p=>!featured.includes(p))))+journey+section(t.comparison,comparison,'comparison')+section(t.commerce,cards([catalog.packages[6]]))+section(t.addons,addons,'addons')+section(t.seo,services('SEO'))+section(t.maintenance,services('Maintenance'),'monthly')+section(t.branding,'<p>Logo design, identity, banners and social graphics for consistent digital campaigns.</p>','branding')+section(t.software,services('SaaS & Automation'))+section('SaaS subscriptions',subscriptions)+section(t.workflow,workflow)+section(t.faq,faq)+banner,
     quote:intro(t.quote,actionCopy[3]+' '+t.localDisclaimer)+quoteForm,
     contact:intro(t.contact,actionCopy[4])+contactForm,
-    about:intro(t.about,t.intro)+section(t.workflow,workflow)+banner,
+    about:intro(t.about,t.intro)+'<figure class="wrap about-art" data-parallax><img src="/pavilion.webp" alt="'+imageAlt[lang]+'" width="1350" height="1013" loading="lazy"></figure>'+section(t.workflow,workflow)+banner,
     'website-design':packagePage(t.website,catalog.packages.map(p=>p.id)),
     'e-commerce':packagePage(t.commerce,['p6','p7']),
     'landing-page':packagePage(headTitle['landing-page'],['p1']),
@@ -215,17 +236,17 @@ for (const [lang,t] of Object.entries(copy)) {
     ai:intro(t.software)+section(t.software,'<p>Map repetitive workflows, identify useful automation and scope an MVP with appropriate human review.</p>')+banner,
     portfolio:intro(projectTitle)+'<section class="wrap section" aria-label="'+escape(projectTitle)+'">'+projectCards+'</section>'+orderSteps+banner,
     'case-studies':intro('Case studies')+section(projectTitle,projectCards)+banner,
-    insights:intro(t.insights)+section('Choosing the right website scope','<p>Start with the customer action you want to support: an enquiry, an appointment or a checkout. List the content and integrations needed for that task, then select a package with enough pages and room to grow.</p>'+link('services',t.comparison+' ↗')),
+    insights:intro(t.insights)+insights+banner,
     faq:intro(t.faq)+section(t.faq,faq),
     ...policyPages
   };
   for (const [path,key] of Object.entries(paths)) {
     const pageLabel = policyContent[path] ? policyTitle(path) : path==='portfolio' ? projectTitle : lang === 'en' ? headTitle[path] ?? t[key] : t[key];
-    const title = path ? pageLabel+' | KitaFold' : 'KitaFold — '+t.headline+' '+t.accent;
-    const description = policyContent[path] ? (policyContent[path][lang] ?? policyContent[path].en)[1] : path === 'seo' && sales.seoBody ? sales.seoBody : path ? pageLabel + ' · ' + t.intro : sales.lead ?? t.intro;
+    const title = path ? pageLabel+' | KitaFold' : 'KitaFold — '+t.website+' & '+t.seo;
+    const description = policyContent[path] ? (policyContent[path][lang] ?? policyContent[path].en)[1] : path === 'seo' && sales.seoBody ? sales.seoBody : path ? pageLabel + ' · ' + t.intro : editorial[2];
     const canonical = indexable ? '<link rel="canonical" href="'+origin+url(lang,path)+'">'+Object.keys(copy).map(l=>'<link rel="alternate" hreflang="'+locale(l)+'" href="'+origin+url(l,path)+'">').join('')+'<link rel="alternate" hreflang="x-default" href="'+origin+url('en',path)+'">' : '';
     const languageMenu = '<details id="language-picker" class="language-picker"><summary aria-label="'+t.languages+'">'+flag(lang)+'<span>'+languages[lang]+'</span>'+icon('chevron')+'</summary><ul>'+Object.entries(languages).map(([l,label])=>'<li><a href="'+url(l,path)+'" hreflang="'+locale(l)+'" lang="'+locale(l)+'" data-language="'+l+'"'+(l===lang?' aria-current="true"':'')+'>'+flag(l)+'<span>'+label+'</span>'+(l===lang?icon('check'):'')+'</a></li>').join('')+'</ul></details>';
-    const navLinks = [['services', t.services, 'layout'],['portfolio',projectTitle,'briefcase'],['about',t.about,'info'],['contact',t.contact,'mail']];
+    const navLinks = [['services', t.services, 'layout'],['portfolio',projectTitle,'briefcase'],['about',t.about,'info'],['insights',t.insights,'layout'],['contact',t.contact,'mail']];
     const serviceGroup = ['services','website-design','e-commerce','landing-page','business-website','booking-website','seo','maintenance','saas','ai'];
     const currentNav = serviceGroup.includes(path) ? 'services' : path === 'case-studies' ? 'portfolio' : path;
     const nav = '<header class="site-header"><div class="wrap nav"><a class="logo" href="'+url(lang)+'" aria-label="KitaFold">'+logo+'</a>'+
@@ -248,7 +269,7 @@ for (const [lang,t] of Object.entries(copy)) {
     }
     const schema = indexable ? '<script type="application/ld+json">'+escapeScript({'@context':'https://schema.org','@graph':graph})+'</script>' : '';
     const state = escapeScript({lang,t,formCopy});
-    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+'/pavilion.webp">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="/style.css"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+(['','portfolio','case-studies'].includes(path)&&projects.some(project=>project.cover)?projectPreview:'')+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="/app.mjs" type="module"></script><script src="/motion.mjs" type="module"></script></body></html>';
+    const html = '<!doctype html><html lang="'+locale(lang)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><meta name="description" content="'+escape(description)+'"><meta property="og:title" content="'+escape(title)+'"><meta property="og:description" content="'+escape(description)+'"><meta property="og:type" content="website">'+(indexable?'<meta property="og:image" content="'+origin+'/studio.webp">':'')+'<meta name="robots" content="'+(indexable&&!['quote','case-studies'].includes(path)?'index,follow':'noindex,follow')+'">'+canonical+schema+(verification?'<meta name="google-site-verification" content="'+verification+'">':'')+'<link rel="stylesheet" href="/style.css"></head><body>'+nav+(demo?'<div class="demo">'+t.preview+'</div>':'')+'<main>'+pages[path]+'</main>'+(['','portfolio','case-studies'].includes(path)&&projects.some(project=>project.cover)?projectPreview:'')+foot+'<script id="site-state" type="application/json">'+state+'</script><script src="/app.mjs" type="module"></script><script src="/motion.mjs" type="module"></script></body></html>';
     const dir = 'dist'+url(lang,path);
     await mkdir(dir,{recursive:true});
     await writeFile(dir+'index.html',html.replaceAll('↗',arrow));
