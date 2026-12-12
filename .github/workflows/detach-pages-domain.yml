@@ -1,0 +1,28 @@
+name: Detach kitafold.com from Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  detach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Clear the selected custom domain
+        shell: bash
+        run: |
+          current=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.cname // ""')
+          if [[ -z "$current" ]]; then
+            exit 0
+          fi
+          if [[ "$current" != "kitafold.com" ]]; then
+            echo "Pages has a different custom domain"
+            exit 1
+          fi
+          printf '{"cname":null}\n' | gh api --method PUT "repos/$GITHUB_REPOSITORY/pages" --input -
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname,html_url}'
